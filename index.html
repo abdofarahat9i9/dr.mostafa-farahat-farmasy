@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>فاراماسيا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #c53030;
+      --brand-dark: #a82222;
+      --muted: #555;
+      --bg: #fff;
+    }
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: #222;
+      direction: rtl;
+    }
+
+    /* Header */
+    header {
+      background: var(--brand);
+      color: white;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff3f3;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    /* Cart icon */
+    #cartBtn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      position: relative;
+    }
+    #cartCount {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      background: #fff;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 50%;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+    .btn {
+      background: var(--brand);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: var(--brand-dark);
+    }
+
+    /* Products */
+    .products {
+      padding: 40px 20px;
+      background: #f9f9f9;
+    }
+    .products h3 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .product {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .product img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .product h4 {
+      margin: 10px 0;
+    }
+    .product p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact {
+      background: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .contact h3 {
+      color: var(--brand);
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+
+    /* Logo extra styles */
+    .hero-logo {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+    .section-logo {
+      width: 28px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .footer-logo {
+      width: 40px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    /* Modal backdrop common */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Modal common */
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 760px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      max-height: 85vh;
+      overflow-y: auto;
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid #eee;
+      background: #f9f9f9;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .modal-body {
+      padding: 18px 22px;
+      line-height: 1.7;
+      color: #222;
+      white-space: pre-wrap;
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (min-width: 768px) {
+      .hero {
+        text-align: right;
+        padding: 60px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .hero .hero-text {
+        max-width: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="شعار فاراماسيا" />
+      <h1>فاراماسيا</h1>
+    </div>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#hero">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#" id="aboutLink">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <button id="cartBtn" aria-label="عرض سلة التسوق">
+      🛒 <span id="cartCount" aria-live="polite" aria-atomic="true" style="display:none;">0</span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <img src="logo.png" alt="شعار فاراماسيا" class="hero-logo" />
+      <h2>صحتك، أولويتنا</h2>
+      <p>نحن في فاراماسيا نحرص على تزويدك بأفضل الأدوية والمنتجات الصحية الموثوقة من أجل راحتك واطمئنانك.</p>
+      <button class="btn">تسوق الآن</button>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="products">
+    <h3>
+      <img src="logo.png" alt="شعار" class="section-logo" />
+      منتجات مميزة
+    </h3>
+    <div class="product-grid">
+      <div class="product" data-product-name="منتج 1">
+        <img src="1.webp" ليمتليس مان مالتي جاميز" />
+        <h4>منتج 1</h4>
+        <p>
+ليمتلس مان مالتي جاميز - مالتي جاميز للرجال لدعم الطاقة والمناعة والصحة العامة
+التركيبة
+صيغة متكاملة تحتوي على ٢٠ عنصر من أهم الفيتامينات والمعادن التي يحتاجها الجسم يوميًا، منها:
+فيتامينات A، C، D3، E، K، مجموعة فيتامينات B، بالإضافة إلى معادن مثل الكالسيوم، الزنك، اليود، السيلينيوم، النحاس، والكروم، ومدعمة بمادة الليكوبين.
+
+الفوائد والاستخدامات
+يُستخدم "ليمتلس مان مالتي جاميز" للمساهمة في
+دعم مستويات الطاقة والنشاط اليومي
+تعزيز وظائف الجهاز المناعي
+الحفاظ على صحة العضلات
+دعم الصحة العامة والوقاية من نقص الفيتامينات
+
+الجرعة: ٣ جاميز يوميًا فقط
+التعبئة: ٩٠ جاميز.</p>
+        <button class="btn order-btn">أطلب عبر واتساب</button>
+        <button class="btn add-cart-btn" style="margin-top: 8px; background:#007a29;">أضف إلى السلة</button>
+      </div>
+      <div class="product" data-product-name="منتج 2">
+        <img src="2.webp" alt="منتج 2" />
+        <h4>ليمتليس ومان مالتي جاميز</h4>
+        <p>
+ليمتلس وومان مالتي جاميز - تركيبة متكاملة لدعم الطاقة والمناعة وصحة السيدات
+
+التركيبة
+مالتي جاميز تحتوي على ١٩ عنصراً من أهم الڤيتامينات والمعادن، صُمّم خصيصاً لدعم صحة السيدات، من خلال تعزيز الطاقة، المناعة، وصحة العظام والعضلات، مع الحفاظ على المظهر الصحي العام.
+
+الفوائد والاستخدامات
+يُستخدم "ليمتلس ومان مالتي جاميز" في الحالات التالية
+تعزيز مستويات الطاقة اليومية
+دعم جهاز المناعة
+دعم صحة العضلات والعظام
+تحسين الصحة العامة والمظهر الصحي
+
+الجرعة: ٣ جاميز يومياً فقط
+العلبة: ٩٠ جاميز.</p>
+        <button class="btn order-btn">أطلب عبر واتساب</button>
+        <button class="btn add-cart-btn" style="margin-top: 8px; background:#007a29;">أضف إلى السلة</button>
+      </div>
+      <div class="product" data-product-name="منتج 3">
+        <img src="3.webp" alt="منتج 3" />
+        <h4>اكس بلاك نايت</h4>
+        <p>اكس بلاك نايت مزيل عرق سبراي للجسم – 150 مل
+يبقيك منتعش طوال اليوم
+بخاخ للجسم بالكامل يجمع بين عطر جذاب يدوم طويلاً مع حماية فعالة من العرق
+يحافظ على شعورك بالنظافة والانتعاش و خصوصا أنك سترى إثبات ذلك على ما ترتديه
+
+
+اكس بلاك نايت مزيل عرق سبراي للجسم انتعاش يدوم حتى 48 ساعة
+عطر عصري ذكوري يوقظ احساسك بالانتعاش
+قم باستخدام سبراي للجسم بلاك نايت مزيل عرق من اكس بشكل يومي للحفاظ على رائحة جسم منعشة.</p>
+        <button class="btn order-btn">أطلب عبر واتساب</button>
+        <button class="btn add-cart-btn" style="margin-top: 8px; background:#007a29;">أضف إلى السلة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h3>
+      <img src="logo.png" alt="شعار" class="section-logo" />
+      تواصل معنا
+    </h3>
+    <p><strong>العنوان:</strong> الراشدة - شارع الميدان</p>
+    <p><strong>الهاتف:</strong> 01036651050</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <img src="logo.png" alt="شعار" class="footer-logo" />
+    <p>© 2025 فاراماسيا - جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- Modals -->
+  <!-- Modal: من نحن -->
+  <div id="aboutModalBackdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="aboutTitle" aria-modal="true">
+    <div class="modal" role="document" tabindex="-1">
+      <div class="modal-header">
+        <h3 id="aboutTitle">من نحن</h3>
+        <button class="close-btn" id="closeAboutModal" aria-label="إغلاق نافذة من نحن">✕</button>
+      </div>
+      <div class="modal-body">
+        في فاراماسيا نضع صحتكم على رأس أولوياتنا، ونسعى لأن نكون الصيدلية الأقرب إليكم أينما كنتم.
+        منذ تأسيسنا في 2013، حرصنا على توفير أحدث الأدوية، المكملات الغذائية، ومنتجات العناية الشخصية، مع ضمان الجودة والموثوقية.
+
+        <h4>رسالتنا</h4>
+        تقديم خدمات دوائية وصحية موثوقة تسهّل على عملائنا الحصول على احتياجاتهم بسرعة وسهولة، سواء من خلال فروعنا أو عبر موقعنا الإلكتروني.
+
+        <h4>رؤيتنا</h4>
+        أن نصبح الخيار الأول للرعاية الدوائية الرقمية في العالم العربي، مع توفير تجربة تسوق آمنة ومتكاملة عبر الإنترنت.
+
+        <h4>قيمنا</h4>
+        <strong>الثقة:</strong> نلتزم بالشفافية والجودة في كل ما نقدمه.<br />
+        <strong>العناية:</strong> نهتم براحة عملائنا ونضع صحتهم في المقام الأول.<br />
+        <strong>الابتكار:</strong> نطور باستمرار حلولًا رقمية لتسهيل تجربة الشراء.<br />
+        <strong>القرب:</strong> نحرص على أن نكون دائمًا في متناولكم بخدماتنا.
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="closeAboutModalFooter">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cart -->
+  <div id="cartModalBackdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="cartTitle" aria-modal="true">
+    <div class="modal" role="document" tabindex="-1">
+      <div class="modal-header">
+        <h3 id="cartTitle">سلة التسوق</h3>
+        <button class="close-btn" id="closeCartModal" aria-label="إغلاق نافذة السلة">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul id="cartItems" aria-live="polite" aria-atomic="true"></ul>
+        <p id="emptyCartMsg">السلة فارغة.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="closeCartModalFooter">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // JavaScript placeholder (يمكن إضافة نفس سكربت السلة والمن نحن السابق)
+  </script>
+</body>
+</html>
